@@ -1,4 +1,4 @@
-# Titulo
+# Trabajo Académico Final - Accel Guamán
 
 ## 1. Introducción 
 En la actualidad, el análisis de datos y el mantenimiento predictivo de máquinas son de gran importancia dentro de un entorno industrial. Estos procesos de análisis permiten anticipar posibles fallos en la maquinaria mediante el estudio de datos históricos. De esta manera, es posible identificar patrones de comportamiento de las máquinas en diferentes situaciones lo que hace posible predecir su funcionamiento para reducir futuros errores y reducir costos de mantenimiento. 
@@ -62,17 +62,23 @@ Una vez obtenidos ambos datasets, se unen para crear el dataset final haciendo u
 
 ### 4.2 Visualizaciones 
 #### 4.2.1 Distribución de edades de las máquinas para cada tipo de error
-Una vez obtenido el dataset final, se genera una primera visualización haciendo uso de la librería Seaborn. Se genera un ****histograma ****para comparar la distribución de edades de cada máquina según los tipos de errores registrados. Cabe destacar que para una mejor visualización se hizo uso del método FacetGrid() para mostrar los histogramas correspondientes. 
+Una vez obtenido el dataset final, se genera una primera visualización haciendo uso de la librería Seaborn. Se genera un ****histograma****para comparar la distribución de edades de cada máquina según los tipos de errores registrados. Cabe destacar que para una mejor visualización se hizo uso del método FacetGrid() para mostrar los histogramas correspondientes. 
 
 <img width="786" height="520" alt="image" src="https://github.com/user-attachments/assets/8efc73a2-73f6-41dc-a117-e4430d8d0183" />
 
 #### 4.2.2 Densidad de registros entre presión y vibración según los tipos de error
-Para la segunda visualización, se hizo uso de la librería Matplotlib. Se generó un gráfico ****hexbin **** el cual es un tipo de gráfico que agrupa puntos bidimensionales en hexágonos para visualizar densidad de datos. Para ello, se estableció un subplot() con Matplotlib y se genero un hexbin comparando los datos de Presión y Vibración para cada tipo de error.
+Para la segunda visualización, se hizo uso de la librería Matplotlib. Se generó un gráfico ****hexbin**** el cual es un tipo de gráfico que agrupa puntos bidimensionales en hexágonos para visualizar densidad de datos. Para ello, se estableció un subplot() con Matplotlib y se genero un hexbin comparando los datos de Presión y Vibración para cada tipo de error.
 
 <img width="800" height="526" alt="image" src="https://github.com/user-attachments/assets/e4e0f2df-9eeb-4497-8aea-16277da8d97e" />
 
 ## 5. Conclusiones 
+El desarrollo de este proyecto permitió integrar y analizar información proveniente de diferentes datasets, tanto a nivel local como remoto, utilizando herramientas de análisis en Python dentro de un entorno de Jupyter Lab. Se destaca que la selección del taller "Azure ML Workshop" proporcionó información relacionada con mantenimiento predictivo y telemetría industrial, permitiendo realizar procesos de integración y análisis sobre datos reales de máquinas y sensores.
 
+En lo referente a la creación del notebook se resalta que el uso de la librería Pandas permitió manipular e integrar la información proveniente de ambos datasets de manera sencilla y eficiente. Asimismo, el acceso al dataset remoto haciendo uso del motor de conexión de la librería SQLAlchemy fue sencillo y seguro. Además, la integración de los datasets utilizando el identificador de las máquinas y el proceso de agrupación de datos de telemetría permitió obtener un dataset final más organizado y adecuado para las visualizaciones realizadas. 
+
+Respecto a las visualizaciones generadas con Matplotlib y Seaborn permitieron representar de forma clara la distribución de errores y la relación entre variables de telemetría, facilitando la interpretación y análisis de los datos obtenidos.
+
+En conclusión, este proyecto permitió trabajar de manera exitosa conocimientos relacionados con manipulación de datos, uso de bases de datos SQL, integración entre entornos locales/remotos y técnicas básicas de visualización de datos aplicadas a un contexto industrial.
 
 ## 6. Bibliografía
 
