@@ -38,29 +38,41 @@ Es una de las herramientas más populares en Python para la creación de gráfic
 
 ## 3. Descripción del dataset usado 
 
-### 3.1 Origen del Dataset
+### 3.1 Origen de los Datasets
+Los datasets utilizados provienen del taller "Azure ML Workshop" accesible desde el repositorio https://github.com/microsoft/AMLWorkshop. 
+Estos conjuntos de datos recogen metadatos de máquinas, eventos de fallo y registros de errores operativos que constituyen la base para la modelización predictiva. Dentro de la carpeta "Data" existen un total de 8 datasets en formato .csv que definen las principales características de las máquinas analizadas. Para este proyecto se consideró trabajar con 3 datasets principales: machines.csv, errors.csv y telemetry.csv 
+
 
 ### 3.2 Machine Data (Machines y Errors)
+Para trabajo local, se consideraron los datasets de "machines.csv" y "errors.csv" que incluyen información de las máquinas y los errores que han registrado en un tiempo establecido. "machines.csv" contiene un total de 100 datos de las características estáticas de cada máquina mientras que "errors.csv" contiene un total de 3919 registros por incidentes por errores operativos. 
 
-### 3.3 Telemetry 
+Para una mayor comodidad, ambos datasets se unieron en uno solo de manera previa. Este nuevo dataset se denomino como "machine_data.csv" resumiendo los errores existentes por máquina con la correspondiente características de la máquina. 
+
+### 3.3 Machine Telemetry 
+Para trabajo remoto, se accede a un servidor de PostgreSQL para trabajar con el dataset "telemetry.csv" que incluye los datos de voltaje, rotación, presión y vibración de las máquinas. Debido que existen múltiples mediciones para una misma máquina que al unirse con los múltiples errores por máquina generarían un total de 34.334.359 filas de datos, se considero utilizar el promedio de las variables mencionadas para cada máquina.
 
 ## 4. Descripción de los pasos realizados en el proyecto 
+El proyecto se dividió en 3 procesos principales: el procesamiento de los datasets, la creación del dataset final utilizado y las visualizaciones del proyecto.
+### 4.1 Procesamiento de los Datasets y creación del Dataset final
+Primero, se adquirió el dataset local "machine_data.csv" haciendo uso del metodo ****read_csv()**** de la librería Pandas con un tamaño 3919 rows × 5 columns
 
-### 4.1 Elección de los Datasets 
+Para la adquisición del dataset en remoto se realizó una conexión a un servidor PostgreSQL. Para ello primero se uso del método ****create_engine()**** de la libreria SQLAlchemy para crear el motor de conexión. Seguidamente, se define la __query __correspondiente para seguidamente poder acceder al servidor usando el método ****read_sql()**** de la librería Pandas. En este caso el query deberá acceder a la tabla completa de telemetry dentro del servidor PostgreSQL. Por último, para un mejor desempeño se obtienen únicamente los valores medios de los datos asociados a la telemetría de las máquinas. 
 
-#### 4.1.1 Dataset Local (Machine_Data)
+Una vez obtenidos ambos datasets, se unen para crear el dataset final haciendo uso de los métodos ****merge()**** y ****to_csv()**** de la librería Pandas. 
 
-#### 4.1.2 Dataset Remoto (Machine_Telemetry)
+### 4.2 Visualizaciones 
+#### 4.2.1 Distribución de edades de las máquinas para cada tipo de error
+Una vez obtenido el dataset final, se genera una primera visualización haciendo uso de la librería Seaborn. Se genera un ****histograma ****para comparar la distribución de edades de cada máquina según los tipos de errores registrados. Cabe destacar que para una mejor visualización se hizo uso del método FacetGrid() para mostrar los histogramas correspondientes. 
 
-### 4.2 Dataset Final Utilizado
+<img width="786" height="520" alt="image" src="https://github.com/user-attachments/assets/8efc73a2-73f6-41dc-a117-e4430d8d0183" />
 
-### 4.3 Visualizaciones 
+#### 4.2.2 Densidad de registros entre presión y vibración según los tipos de error
+Para la segunda visualización, se hizo uso de la librería Matplotlib. Se generó un gráfico ****hexbin **** el cual es un tipo de gráfico que agrupa puntos bidimensionales en hexágonos para visualizar densidad de datos. Para ello, se estableció un subplot() con Matplotlib y se genero un hexbin comparando los datos de Presión y Vibración para cada tipo de error.
 
-#### 4.3.1 Distribución de edades de las máquinas para cada tipo de error
-
-#### 4.3.2 Densidad de registros entre presión y vibración según los tipos de error
+<img width="800" height="526" alt="image" src="https://github.com/user-attachments/assets/e4e0f2df-9eeb-4497-8aea-16277da8d97e" />
 
 ## 5. Conclusiones 
+
 
 ## 6. Bibliografía
 
